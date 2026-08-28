@@ -43,6 +43,13 @@ elseif(APPLE)
     set(CPACK_GENERATOR "productbuild;TGZ")
     set(CPACK_PACKAGING_INSTALL_PREFIX "/usr/local")
     set(CPACK_PRODUCTBUILD_IDENTIFIER "com.example.hellocli")
+    # productbuild only accepts .rtfd, .rtf, .html, and .txt
+    configure_file("${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+                   "${CMAKE_CURRENT_BINARY_DIR}/LICENSE.txt" COPYONLY)
+    configure_file("${CMAKE_CURRENT_SOURCE_DIR}/README.md"
+                   "${CMAKE_CURRENT_BINARY_DIR}/README.txt" COPYONLY)
+    set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_BINARY_DIR}/LICENSE.txt")
+    set(CPACK_RESOURCE_FILE_README "${CMAKE_CURRENT_BINARY_DIR}/README.txt")
 else()
     set(CPACK_GENERATOR "DEB;TGZ")
     set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
