@@ -1,0 +1,11 @@
+/build/
+/out/
+/dist/
+CMakeUserPresets.json
+.cache/
+compile_commands.json
+*.user
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
